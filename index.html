@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo SPA para Microsoft Clarity</title>
+  <meta name="description" content="Sitio estático demo para integrar y probar Microsoft Clarity con interacciones, API y formularios." />
+
+  <!-- Pegue aquí su script de seguimiento de Microsoft Clarity -->
+   <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wirbuottkk");
+</script>
+  <!-- Ejemplo: <script type="text/javascript">(function(c,l,a,r,i,t,y){...})(window, document, "clarity", "script", "YOUR_CLARITY_ID");</script> -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .dead-click {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1f2937;
+      color: white;
+      padding: 0.9rem 1.8rem;
+      border-radius: 9999px;
+      cursor: default;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+    .dead-click:hover {
+      background: #111827;
+    }
+    .scroll-box {
+      max-height: 420px;
+      overflow-y: auto;
+      background: rgba(255,255,255,.95);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 45px rgba(15,23,42,.08);
+    }
+    .scroll-box p {
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between gap-6">
+      <a href="#hero" class="text-xl font-semibold text-slate-900">Clarity Demo</a>
+      <nav class="flex flex-wrap items-center gap-4 text-slate-600">
+        <a href="#features" class="hover:text-slate-900">Características</a>
+        <a href="#api" class="hover:text-slate-900">API en Vivo</a>
+        <a href="#form" class="hover:text-slate-900">Formulario</a>
+        <a href="#frustration" class="hover:text-slate-900">Prueba</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-6 py-12">
+    <section id="hero" class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
+      <div class="space-y-6">
+        <span class="inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 text-sm font-medium text-sky-700">Demostración SPA para Microsoft Clarity</span>
+        <h1 class="text-4xl font-semibold sm:text-5xl">Crea interacciones reales con un sitio estático elegante y profesional.</h1>
+        <p class="max-w-xl text-lg leading-8 text-slate-600">Prueba clics, scroll profundo, formularios y una carga de datos en vivo, todo en un único archivo estático hospedado en Vercel.</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#api" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-800">Ver API en Vivo</a>
+          <a href="#form" class="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100">Capturar Leads</a>
+        </div>
+      </div>
+      <div class="rounded-[2rem] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 p-8 text-white shadow-2xl shadow-slate-900/20">
+        <div class="grid gap-4">
+          <div class="rounded-3xl bg-white/5 p-6">
+            <p class="text-sm uppercase tracking-[0.3em] text-slate-300">Interacciones registradas</p>
+            <p class="mt-3 text-3xl font-semibold">Clics + Scroll + APIs</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-3xl bg-white/10 p-5">
+              <p class="text-sm text-slate-300">Visitas</p>
+              <p class="mt-3 text-2xl font-semibold">1400+</p>
+            </div>
+            <div class="rounded-3xl bg-white/10 p-5">
+              <p class="text-sm text-slate-300">Eventos</p>
+              <p class="mt-3 text-2xl font-semibold">320</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="mt-20">
+      <div class="mb-10 text-center">
+        <p class="text-sm uppercase tracking-[0.25em] text-sky-600">Funcionalidades destacadas</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl">Interacciones diseñadas para Clarity</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">Cada sección está pensada para generar distintos tipos de eventos de usuario: clicks, cambios locales, scroll profundo y acciones sobre formularios.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/50">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">🔥</div>
+          <h3 class="text-xl font-semibold">Engagement rápido</h3>
+          <p class="mt-3 text-slate-600">Haz clic y observa cómo cada interacción se marca fácilmente.</p>
+          <button id="featureBtn1" class="mt-6 inline-flex items-center rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">Mostrar alerta</button>
+        </article>
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/50">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">💬</div>
+          <h3 class="text-xl font-semibold">Texto dinámico</h3>
+          <p class="mt-3 text-slate-600">Cambia contenido en la página y genera una señal única de interacción.</p>
+          <button id="featureBtn2" class="mt-6 inline-flex items-center rounded-full bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-500">Actualizar texto</button>
+        </article>
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/50">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">📈</div>
+          <h3 class="text-xl font-semibold">Indicadores clave</h3>
+          <p class="mt-3 text-slate-600">Una tarjeta con botón que genera una acción visible y fácil de rastrear.</p>
+          <button id="featureBtn3" class="mt-6 inline-flex items-center rounded-full bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-amber-500">Ver mensaje</button>
+        </article>
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/50">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">🚀</div>
+          <h3 class="text-xl font-semibold">Acción inmediata</h3>
+          <p class="mt-3 text-slate-600">El botón activa una notificación local y confirma que la interacción funcionó.</p>
+          <button id="featureBtn4" class="mt-6 inline-flex items-center rounded-full bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-500">Confirmar</button>
+        </article>
+      </div>
+      <div id="featureMessage" class="mt-6 rounded-3xl bg-slate-900 px-6 py-5 text-white shadow-lg shadow-slate-900/10 hidden"></div>
+    </section>
+
+    <section id="api" class="mt-24 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50">
+      <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p class="text-sm uppercase tracking-[0.25em] text-sky-600">API en Vivo</p>
+          <h2 class="mt-3 text-3xl font-semibold">Carga de datos desde JSONPlaceholder</h2>
+          <p class="mt-3 max-w-2xl text-slate-600">Obtén datos en vivo con fetch y recarga la información sin recargar toda la página.</p>
+        </div>
+        <button id="reloadApi" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">Recargar Datos</button>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
+        <div class="space-y-4 rounded-3xl bg-slate-50 p-6">
+          <p class="text-slate-600">Resultado JSON:</p>
+          <pre id="apiResult" class="whitespace-pre-wrap break-words rounded-3xl bg-slate-900/95 p-6 text-sm text-emerald-100"></pre>
+        </div>
+        <div class="rounded-3xl bg-slate-900 p-6 text-white">
+          <p class="text-sm uppercase tracking-[0.25em] text-cyan-300">Tip</p>
+          <p class="mt-4 leading-7 text-slate-100">Los eventos de carga y el botón de recarga generan señales valiosas para Clarity sobre la interacción y el uso de contenido dinámico.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="form" class="mt-24 grid gap-10 lg:grid-cols-[1fr_0.9fr] items-start rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl shadow-slate-900/20">
+      <div>
+        <p class="text-sm uppercase tracking-[0.25em] text-cyan-300">Captura de Leads</p>
+        <h2 class="mt-3 text-3xl font-semibold">Formulario de contacto rápido</h2>
+        <p class="mt-4 text-slate-300">Recolecta datos ficticios del usuario en una experiencia moderna sin recarga de página.</p>
+      </div>
+      <form id="leadForm" class="grid gap-5 rounded-[1.75rem] bg-slate-900/90 p-6 shadow-lg shadow-slate-900/30">
+        <label class="grid gap-2 text-sm text-slate-300">
+          <span>Nombre</span>
+          <input type="text" name="name" required placeholder="Tu nombre" class="rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" />
+        </label>
+        <label class="grid gap-2 text-sm text-slate-300">
+          <span>Email</span>
+          <input type="email" name="email" required placeholder="ejemplo@correo.com" class="rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" />
+        </label>
+        <label class="grid gap-2 text-sm text-slate-300">
+          <span>Mensaje</span>
+          <textarea name="message" rows="5" placeholder="Cuéntanos brevemente" class="min-h-[140px] rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"></textarea>
+        </label>
+        <button type="submit" class="inline-flex w-full items-center justify-center rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400">Enviar Mensaje</button>
+        <div id="formStatus" class="rounded-2xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200 hidden"></div>
+      </form>
+    </section>
+
+    <section id="frustration" class="mt-24 rounded-[2rem] bg-white p-8 shadow-xl shadow-slate-200/50">
+      <div class="mb-8 text-center">
+        <p class="text-sm uppercase tracking-[0.25em] text-rose-600">Prueba de frustración</p>
+        <h2 class="mt-3 text-3xl font-semibold">Dead Clicks + Scroll profundo</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">Genera eventos frecuentes pero no útiles para ver cómo Clarity identifica clics sin acción y scroll intensivo.</p>
+      </div>
+      <div class="grid gap-8 lg:grid-cols-[0.45fr_0.55fr]">
+        <div class="rounded-[1.75rem] border border-slate-200 bg-slate-50 p-8">
+          <p class="mb-6 text-slate-700">Este elemento parece un botón y está diseñado para activar dead clicks. No realiza ninguna acción real.</p>
+          <div class="dead-click">Botón Falso</div>
+          <p class="mt-4 text-slate-500">Haz clic aquí para generar eventos de interacción accidental. Ideal para Clarity.</p>
+        </div>
+        <div class="scroll-box">
+          <h3 class="mb-5 text-2xl font-semibold text-slate-900">Texto de scroll largo</h3>
+          <p>En un sitio real, los usuarios leen y hacen scroll en contenido largo. Aquí tienes un párrafo inicial que invita al usuario a desplazarse dentro del contenedor.</p>
+          <p class="mt-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nec est lorem. Maecenas eu justo turpis. Curabitur eleifend eros at velit elementum, sit amet tincidunt lorem efficitur.</p>
+          <p class="mt-4">Proin vitae purus ut sapien ultricies tincidunt. Integer fermentum leo sit amet convallis aliquam. In hac habitasse platea dictumst.</p>
+          <p class="mt-4">Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Fusce quis massa sit amet mauris faucibus aliquam.</p>
+          <p class="mt-4">Nullam maximus, risus sit amet scelerisque cursus, arcu arcu interdum dolor, ut aliquet ligula tellus eget nunc.</p>
+          <p class="mt-4">Aliquam vitae nunc sit amet sem pharetra tincidunt. Quisque varius libero ac semper vulputate. Nulla facilisi. Donec id sapien sagittis, porttitor arcu in, auctor metus.</p>
+          <p class="mt-4">Duis feugiat arcu id auctor interdum. Maecenas eget dolor nec lorem interdum cursus. Nam scelerisque purus non urna porttitor elementum.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-6 text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Clarity Demo. Todos los derechos reservados.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="transition hover:text-slate-900">Twitter</a>
+        <a href="#" class="transition hover:text-slate-900">LinkedIn</a>
+        <a href="#" class="transition hover:text-slate-900">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const featureMessage = document.getElementById('featureMessage');
+    const showFeatureMessage = (message) => {
+      featureMessage.textContent = message;
+      featureMessage.classList.remove('hidden');
+      window.setTimeout(() => featureMessage.classList.add('hidden'), 4000);
+    };
+
+    document.getElementById('featureBtn1').addEventListener('click', () => {
+      alert('Has activado una interacción de botón.');
+    });
+
+    document.getElementById('featureBtn2').addEventListener('click', () => {
+      showFeatureMessage('Texto actualizado con una interacción local.');
+    });
+
+    document.getElementById('featureBtn3').addEventListener('click', () => {
+      showFeatureMessage('La interacción de tarjeta fue registrada correctamente.');
+    });
+
+    document.getElementById('featureBtn4').addEventListener('click', () => {
+      showFeatureMessage('Interacción de confirmación registrada.');
+    });
+
+    async function loadApiData() {
+      const apiResult = document.getElementById('apiResult');
+      apiResult.textContent = 'Cargando...';
+      try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/todos/1');
+        if (!response.ok) throw new Error('Error al cargar los datos');
+        const data = await response.json();
+        apiResult.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        apiResult.textContent = 'No se pudieron cargar los datos. Intenta de nuevo.';
+        console.error(error);
+      }
+    }
+
+    document.getElementById('reloadApi').addEventListener('click', loadApiData);
+
+    document.getElementById('leadForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      const formStatus = document.getElementById('formStatus');
+
+      if (!name || !email || !message) {
+        formStatus.textContent = 'Por favor completa todos los campos antes de enviar.';
+        formStatus.classList.remove('hidden');
+        formStatus.classList.remove('bg-emerald-500/10');
+        formStatus.classList.add('bg-rose-500/10');
+        return;
+      }
+
+      formStatus.textContent = `¡Gracias, ${name}! Tu mensaje ha sido enviado exitosamente.`;
+      formStatus.classList.remove('hidden');
+      formStatus.classList.remove('bg-rose-500/10');
+      formStatus.classList.add('bg-emerald-500/10');
+      form.reset();
+    });
+
+    window.addEventListener('DOMContentLoaded', loadApiData);
+  </script>
+</body>
+</html>
