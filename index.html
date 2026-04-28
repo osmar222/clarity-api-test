@@ -29,7 +29,7 @@
       color: white;
       padding: 0.9rem 1.8rem;
       border-radius: 9999px;
-      cursor: default;
+      cursor: pointer;
       user-select: none;
       transition: background 0.2s ease;
     }
@@ -181,8 +181,8 @@
       </div>
       <div class="grid gap-8 lg:grid-cols-[0.45fr_0.55fr]">
         <div class="rounded-[1.75rem] border border-slate-200 bg-slate-50 p-8">
-          <p class="mb-6 text-slate-700">Este elemento parece un botón y está diseñado para activar dead clicks. No realiza ninguna acción real.</p>
-          <div class="dead-click">Botón Falso</div>
+          <p id="trigger-texto-prueba" class="mb-6 cursor-pointer text-slate-700 underline decoration-dashed decoration-rose-600 transition hover:text-rose-700">Prueba de frustración</p>
+          <div id="trigger-boton-falso" class="dead-click">boton falso</div>
           <p class="mt-4 text-slate-500">Haz clic aquí para generar eventos de interacción accidental. Ideal para Clarity.</p>
         </div>
         <div class="scroll-box">
@@ -233,6 +233,24 @@
     document.getElementById('featureBtn4').addEventListener('click', () => {
       showFeatureMessage('Interacción de confirmación registrada.');
     });
+
+    const triggerTextoPrueba = document.getElementById('trigger-texto-prueba');
+    if (triggerTextoPrueba) {
+      triggerTextoPrueba.addEventListener('click', () => {
+        if (window.clarity) {
+          window.clarity('set', 'interaccion_texto', 'clic_en_prueba');
+        }
+      });
+    }
+
+    const triggerBotonFalso = document.getElementById('trigger-boton-falso');
+    if (triggerBotonFalso) {
+      triggerBotonFalso.addEventListener('click', () => {
+        if (window.clarity) {
+          window.clarity('set', 'frustracion', 'clic_en_boton_falso');
+        }
+      });
+    }
 
     async function loadApiData() {
       const apiResult = document.getElementById('apiResult');
